@@ -190,7 +190,9 @@ class SalesController extends Controller{
 
 				$new_order_id = date('Y').'-'.date('m-d').'-'. sprintf("%04d",( $tx_count)+1);
 
-				return view('sales.paytransaction',['amount_payable'=>\Cart::getTotal(),'order_id'=>$new_order_id]);
+				$customer_id = sprintf("%04d",( $tx_count)+1);
+
+				return view('sales.paytransaction',['amount_payable'=>\Cart::getTotal(),'order_id'=>$new_order_id,'customer_id'=>$customer_id]);
 		}
 
 		public function saveTransaction(Request $req){
@@ -323,7 +325,7 @@ class SalesController extends Controller{
 
 			if(file_exists($filePath)){
 
-					echo json_encode(['save_status'=>true,'item_url'=> url('exports/').''.$json_filename.'-pos-draft-'.$time_stamp.'.json' ]);
+					echo json_encode(['save_status'=>true,'item_url'=> url('exports').'/'.$json_filename.'-pos-draft-'.$time_stamp.'.json' ]);
 
 			}else{
 

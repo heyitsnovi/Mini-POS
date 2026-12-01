@@ -246,7 +246,7 @@ function enableCancelSalesBtn(){
 
 	setInterval(function(){
 		if($('.tbl-pos-cart-item').length>0){
-
+			$('.btn-draft-save').attr('disabled',false);
 			$('.btn-cancel-sales').attr('disabled',false);
 			$('.btn-sales-coupon-add').attr('disabled',false);
 			$('.btn-add-payment').attr('disabled',false);
@@ -257,7 +257,7 @@ function enableCancelSalesBtn(){
 			$('.btn-sales-coupon-add').attr('disabled',true);
 			$('.btn-add-payment').attr('disabled',true);
 			$('.btn-discount').attr('disabled',true);
-			
+			$('.btn-draft-save').attr('disabled',true);
 		}
 	},1000);
 }
@@ -408,10 +408,16 @@ function saveCartDraft(inputValue){
 
 			if(res.save_status == true){
 
-			swal("Success", "File Saved as : "+ inputValue + "", "success").then(function() {
- 					
- 					autofocus_barcodefield();
-			});
+				swal({
+					    title: "Success",
+					    content: "File saved!",
+					    icon: "success"
+					}).then(function() {
+
+					    autofocus_barcodefield();
+					    window.location = res.item_url;
+
+					});
 		
 			}
 		}

@@ -12,7 +12,7 @@
     	 font-size: 20px;
 	}
 	.payment-type{
-		display: none;
+		/*display: none;*/
 	}
 </style>
 <div class="row">
@@ -28,7 +28,7 @@
 	<div class="col-md-6">
 		<div class="form-group">
 			<label>Customer Name:</label>
-			<input type="text" name="customer_name" class="form-control customer_name" />
+			<input type="text" name="customer_name" class="form-control customer_name" value="CUST #{{$customer_id}}" />
 			<div class="helper error-customername"></div>
 		</div>
 	</div>
